@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fix the Process First | ASME SME UNITE Workshop — 13 Jan 2027</title>
+  <style>
+    :root {
+      --navy: #0f2744;
+      --navy-light: #1b3b64;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --red-soft: #fee2e2;
+      --red-text: #991b1b;
+      --green-soft: #dcfce7;
+      --green-text: #166534;
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --shadow: 0 10px 28px rgba(15, 39, 68, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Top Navigation Bar */
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 56px;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .brand-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-pill {
+      background: var(--teal);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .slide-counter {
+      font-size: 0.9rem;
+      font-weight: 600;
+      min-width: 72px;
+      text-align: center;
+      color: #e2e8f0;
+    }
+
+    .progress-track {
+      position: fixed;
+      top: 56px;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: #cbd5e1;
+      z-index: 999;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--teal);
+      width: 7.14%;
+      transition: width 0.25s ease;
+    }
+
+    /* Slide Container */
+    .deck {
+      padding: 76px 24px 40px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1140px;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 40px 48px;
+      border-top: 6px solid var(--navy);
+      animation: fadeIn 0.22s ease;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .kicker {
+      display: inline-block;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 1.1px;
+      color: var(--teal-dark);
+      background: #ccfbf1;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      line-height: 1.18;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 1.9rem;
+      line-height: 1.24;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 1.2rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 1.25rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    /* Grid & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 18px;
+    }
+
+    .card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .card-navy {
+      background: var(--navy);
+      color: #fff;
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .card-navy h3 {
+      color: #5eead4;
+    }
+
+    .card-warn {
+      background: var(--red-soft);
+      border: 1px solid #fca5a5;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .card-warn h3 {
+      color: var(--red-text);
+    }
+
+    .card-good {
+      background: var(--green-soft);
+      border: 1px solid #86efac;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .card-good h3 {
+      color: var(--green-text);
+    }
+
+    .card-amber {
+      background: var(--amber-bg);
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    ul.clean-list {
+      list-style: none;
+      margin-top: 8px;
+    }
+
+    ul.clean-list li {
+      position: relative;
+      padding-left: 22px;
+      margin-bottom: 10px;
+      font-size: 1.02rem;
+    }
+
+    ul.clean-list li::before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: var(--teal);
+      font-weight: 800;
+    }
+
+    /* Hero Slide 1 */
+    .hero-slide {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      border-top: 6px solid var(--teal);
+      padding: 52px 54px;
+    }
+
+    .hero-slide h1 {
+      color: #fff;
+      font-size: 3rem;
+    }
+
+    .hero-slide .subtitle {
+      color: #5eead4;
+      font-size: 1.55rem;
+      font-weight: 700;
+    }
+
+    .url-box {
+      margin-top: 28px;
+      background: #ffffff;
+      color: var(--navy);
+      padding: 20px 26px;
+      border-radius: 12px;
+      border-left: 8px solid var(--teal);
+      display: inline-block;
+      max-width: 100%;
+    }
+
+    .url-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .url-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--navy);
+      word-break: break-all;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* Forms & Inputs */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18);
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: #fff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-primary:hover {
+      background: var(--teal-dark);
+    }
+
+    .btn-secondary {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Live Expectation Cards */
+    .wall-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .wall-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .exp-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: 10px;
+      padding: 12px 14px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .exp-meta {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .exp-meta span {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .exp-field {
+      font-size: 0.88rem;
+      margin-top: 4px;
+    }
+
+    .exp-tag {
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+
+    /* Prompt Box */
+    .prompt-box {
+      background: #0f172a;
+      color: #f1f5f9;
+      padding: 20px;
+      border-radius: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      border: 1px solid #334155;
+      margin-top: 12px;
+    }
+
+    /* Tables */
+    table.comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-size: 0.96rem;
+    }
+
+    table.comp-table th {
+      background: var(--navy);
+      color: #fff;
+      text-align: left;
+      padding: 12px 14px;
+    }
+
+    table.comp-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    table.comp-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Slide Footer */
+    .slide-footer {
+      margin-top: 28px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--teal-dark);
+    }
+
+    /* Jump Menu */
+    .jump-select {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 0.85rem;
+      max-width: 220px;
+    }
+
+    .jump-select option {
+      color: var(--text);
+      background: #fff;
+    }
+
+    @media (max-width: 860px) {
+      .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .slide {
+        padding: 26px 22px;
+      }
+      .hero-slide h1 {
+        font-size: 2.1rem;
+      }
+      .url-value {
+        font-size: 1.15rem;
+      }
+      .jump-select {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="brand-badge">
+      <span class="brand-pill">IIP</span>
+      <span>Improvement &amp; Innovation Partner</span>
+    </div>
+    <div class="nav-controls">
+      <select id="slide-jump" class="jump-select" aria-label="Jump to slide" onchange="goToSlide(Number(this.value))"></select>
+      <button class="nav-btn" id="prev-btn" onclick="changeSlide(-1)">← Prev</button>
+      <span class="slide-counter" id="slide-counter">1 / 14</span>
+      <button class="nav-btn" id="next-btn" onclick="changeSlide(1)">Next →</button>
+    </div>
+  </header>
+  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+
+  <main class="deck">
+
+    <!-- SLIDE 1: TITLE & URL ACCESS -->
+    <section class="slide hero-slide active" id="slide-1" data-title="1. Welcome">
+      <span class="kicker" style="background: rgba(94, 234, 212, 0.2); color: #5eead4;">ASME SME UNITE Workshop • 13 Jan 2027</span>
+      <h1>Fix the Process First</h1>
+      <div class="subtitle">Reclaiming 20+ Lost Staff-Hours a Month</div>
+      <p style="font-size: 1.1rem; color: #e2e8f0; max-width: 760px; margin-top: 14px;">
+        Use Gen AI to diagnose a real workflow bottleneck and eliminate wasted staff-hours before investing in software.
+      </p>
+
+      <div class="url-box">
+        <div class="url-label">Open these interactive slides on your laptop now:</div>
+        <div class="url-value" id="display-short-url">tinyurl.com/iip-asme</div>
+      </div>
+
+      <div style="margin-top: 32px; font-size: 0.98rem; color: #cbd5e1;">
+        <strong style="color: #fff;">John Wong</strong> • Principal Consultant &amp; Founder, Improvement &amp; Innovation Partner Pte. Ltd.<br/>
+        Platinum Member, Association of Small &amp; Medium Enterprises (ASME)
+      </div>
+    </section>
+
+    <!-- SLIDE 2: WHO I AM -->
+    <section class="slide" id="slide-2" data-title="2. About John Wong">
+      <span class="kicker">Your Facilitator</span>
+      <h2>John Wong — Principal Consultant &amp; Founder</h2>
+      <p class="subtitle">Improvement &amp; Innovation Partner Pte. Ltd. • Partner for Better</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>30 Years on the Ground</h3>
+          <ul class="clean-list">
+            <li><strong>30 years across manufacturing, healthcare, and operations</strong> in process improvement, data analytics, and automation.</li>
+            <li>Hands-on practitioner in production, supply chain, operations management, quality assurance, and healthcare service delivery.</li>
+            <li><strong>Lean Six Sigma Green Belt</strong> &amp; Data Analytics / Automation practitioner (Python, R, SQL, Power BI, AI workflows).</li>
+            <li><strong>ACLP-Certified Adult Educator</strong> (Advanced Certificate in Learning and Performance).</li>
+          </ul>
+        </div>
+        <div class="card-navy">
+          <h3>My Core Philosophy</h3>
+          <p style="font-size: 1.12rem; line-height: 1.6; margin-top: 10px; color: #f1f5f9;">
+            “AI only matters when it removes real work. Automating a broken process only speeds up waste.”
+          </p>
+          <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.2); margin: 18px 0;" />
+          <p style="font-size: 0.95rem; color: #cbd5e1;">
+            My job is not to sell you shiny software—it is to walk the ground (<em>Gemba</em>) with your team, cut bottlenecks and rework first, and apply automation only where it pays for itself.
+          </p>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>Improvement &amp; Innovation Partner Pte. Ltd.</span>
+        <span>Slide 2 of 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: LIVE EXPECTATION & BOTTLENECK CAPTURE -->
+    <section class="slide" id="slide-3" data-title="3. Your Bottlenecks & Expectations">
+      <span class="kicker">Interactive Check-In • 10 Mins</span>
+      <h2>Tell Me What Is Slowing Your Team Down</h2>
+      <p class="subtitle" style="margin-bottom: 14px;">
+        Name the manual work, admin, or bottleneck taking up too much time—and what you hope to walk away with tonight.
+      </p>
+
+      <div class="grid-2" style="grid-template-columns: 1fr 1.35fr;">
+        <form class="card" id="expectation-form" onsubmit="submitExpectation(event)">
+          <h3>Share Your Bottleneck</h3>
+          <div class="form-group">
+            <label for="exp-name">Your Name *</label>
+            <input type="text" id="exp-name" required placeholder="e.g. Sarah Tan" />
+          </div>
+          <div class="grid-2" style="margin-top: 0; gap: 10px;">
+            <div class="form-group">
+              <label for="exp-company">Company *</label>
+              <input type="text" id="exp-company" required placeholder="e.g. Apex Logistics" />
+            </div>
+            <div class="form-group">
+              <label for="exp-role">Your Role *</label>
+              <input type="text" id="exp-role" required placeholder="e.g. Operations Manager" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="exp-bottleneck">Manual Work, Admin &amp; Bottlenecks Taking Up Time *</label>
+            <textarea id="exp-bottleneck" rows="2" required placeholder="e.g. Chasing delivery orders across WhatsApp/Excel and manually matching invoices (8 hrs/week)"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="exp-goal">What Do You Hope to Walk Away With Tonight? *</label>
+            <textarea id="exp-goal" rows="2" required placeholder="e.g. A practical way to reduce admin errors without buying expensive ERP modules"></textarea>
+          </div>
+          <button type="submit" class="btn-primary" id="exp-submit-btn">Post to Live Wall</button>
+          <div class="status-msg" id="exp-status"></div>
+        </form>
+
+        <div class="card" style="background: #f1f5f9;">
+          <div class="wall-header">
+            <h3 style="margin: 0;">Live Room Wall (<span id="exp-count">0</span>)</h3>
+            <button type="button" class="btn-secondary" onclick="loadExpectations()">↻ Refresh</button>
+          </div>
+          <div class="wall-grid" id="wall-slide-3">
+            <p style="color: var(--muted); font-size: 0.92rem;">Waiting for entries from the room...</p>
+          </div>
+        </div>
+      </div>
+      <div class="slide-footer">
+        <span>We will revisit your expectations at the end of the workshop (Slide 13).</span>
+        <span>Slide 3 of 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: AUTOMATING A BROKEN PROCESS SPEEDS UP WASTE -->
+    <section class="slide" id="slide-4" data-title="4. Automating Waste">
+      <span class="kicker">Principle 1 • Fix the Process First</span>
+      <h2>Automating a Broken Process Only Speeds Up Waste</h2>
+      <p class="subtitle">Real-world SME example: Why buying software first backfires.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. The Broken Process</h3>
+          <p style="font-size: 0.95rem; margin-top: 8px;">
+            Sales reps send customer orders via WhatsApp, email, and calls—often missing delivery dates or using old part codes.
+          </p>
+          <p style="font-size: 0.95rem; margin-top: 10px;">
+            Admin clerks manually chase reps, re-type orders into Excel, and email the warehouse—where wrong items still get picked.
+          </p>
+        </div>
+        <div class="card-warn">
+          <h3>2. "Let's Buy AI to Fix It!"</h3>
+          <p style="font-size: 0.95rem; margin-top: 8px;">
+            The company buys an OCR/AI tool to auto-scrape WhatsApp &amp; email orders straight into Excel.
+          </p>
+          <p style="font-size: 0.95rem; margin-top: 10px;">
+            <strong>What happens?</strong> Incomplete and wrong orders now hit the warehouse <strong>10× faster</strong>—multiplying wrong deliveries, urgent courier re-runs, and credit notes.
+          </p>
+        </div>
+        <div class="card-good">
+          <h3>3. Fix Process First (Free)</h3>
+          <p style="font-size: 0.95rem; margin-top: 8px;">
+            Standardise order intake at the source (one simple mandatory order form with validated part codes) <strong>before</strong> automating.
+          </p>
+          <p style="font-size: 0.95rem; margin-top: 10px;">
+            Rework drops immediately at zero software cost—and <em>now</em> automation becomes clean and reliable.
+          </p>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Key Question: Are we removing waste, or just accelerating rework?</span>
+        <span>Slide 4 of 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: SYSTEMS THINKING — HAWKER TRAY SENSOR -->
+    <section class="slide" id="slide-5" data-title="5. Systems Thinking">
+      <span class="kicker">Principle 2 • Systems Thinking</span>
+      <h2>Unintended Consequences: The Tray Return Sensor</h2>
+      <p class="subtitle">Why fixing a visible symptom without studying the whole system creates new problems.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>The Symptom &amp; Quick Tech Fix</h3>
+          <ul class="clean-list">
+            <li><strong>Symptom:</strong> Birds fly into hawker centre tray collection racks to eat leftover food.</li>
+            <li><strong>Quick Technical Fix:</strong> Install a proximity sensor that opens the rack shutter when someone approaches and closes it immediately after.</li>
+          </ul>
+          <div class="card-amber" style="margin-top: 18px;">
+            <strong>Systems Lesson:</strong> Every change triggers upstream and downstream reactions across people, equipment, and environment.
+          </div>
+        </div>
+
+        <div class="card-warn">
+          <h3>Unintended Consequences on the Ground</h3>
+          <ul class="clean-list">
+            <li><strong>False Triggers:</strong> Every passer-by walking near the rack triggers the sensor—keeping the shutter flapping open anyway.</li>
+            <li><strong>Diner Friction:</strong> Elderly diners or people carrying heavy trays hesitate when the shutter closes too fast, leaving trays on tables or stacked outside (making it <em>easier</em> for birds to feed).</li>
+            <li><strong>Breakdown &amp; Maintenance:</strong> Grease, heat, and constant cycling jam the motor/sensor, adding repair costs while birds simply wait on nearby tables.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Always scan upstream triggers and downstream human behaviour before deploying tech.</span>
+        <span>Slide 5 of 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: CASE STUDY 1 — SURGERY ADMISSION & DAY SURGERY UTILISATION -->
+    <section class="slide" id="slide-6" data-title="6. Case Study 1: Zero-Software Redesign">
+      <span class="kicker">Case Study 1 • Process + Data Analytics (Zero Software Bought)</span>
+      <h2>Redesigning Elective Surgery Admissions</h2>
+      <p class="subtitle">How process mapping + resource utilisation analytics eliminated hours of wasted work.</p>
+
+      <div class="grid-2">
+        <div class="card-warn">
+          <h3>Before: Multi-Stop Relay (12 am – 4 am)</h3>
+          <svg viewBox="0 0 460 110" width="100%" style="margin: 8px 0;">
+            <rect x="4" y="25" width="96" height="54" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+            <text x="52" y="48" font-size="11" font-weight="bold" text-anchor="middle" fill="#991b1b">Admissions</text>
+            <text x="52" y="64" font-size="10" text-anchor="middle" fill="#475569">12 am – 4 am</text>
+            <line x1="100" y1="52" x2="122" y2="52" stroke="#dc2626" stroke-width="2"/>
+            <polygon points="122,47 132,52 122,57" fill="#dc2626"/>
+
+            <rect x="134" y="25" width="150" height="54" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+            <text x="209" y="48" font-size="11" font-weight="bold" text-anchor="middle" fill="#991b1b">Inpatient Ward Bed</text>
+            <text x="209" y="64" font-size="10" text-anchor="middle" fill="#475569">Gown, Vitals, Bed Clean</text>
+            <line x1="284" y1="52" x2="306" y2="52" stroke="#dc2626" stroke-width="2"/>
+            <polygon points="306,47 316,52 306,57" fill="#dc2626"/>
+
+            <rect x="318" y="25" width="136" height="54" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+            <text x="386" y="48" font-size="11" font-weight="bold" text-anchor="middle" fill="#991b1b">OT Reception</text>
+            <text x="386" y="64" font-size="10" text-anchor="middle" fill="#475569">Wheeled down for Op</text>
+          </svg>
+          <p style="font-size: 0.92rem;">
+            Patients travelled from location to location overnight, consuming ward beds, nursing prep, and housekeeping bed turnover—before even entering surgery.
+          </p>
+        </div>
+
+        <div class="card-good">
+          <h3>After: Direct to Day Surgery at 6:00 am</h3>
+          <svg viewBox="0 0 460 110" width="100%" style="margin: 8px 0;">
+            <rect x="14" y="25" width="195" height="54" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+            <text x="111" y="48" font-size="11" font-weight="bold" text-anchor="middle" fill="#166534">Day Surgery Centre (6 am)</text>
+            <text x="111" y="64" font-size="10" text-anchor="middle" fill="#475569">Single Registration &amp; Prep</text>
+            <line x1="209" y1="52" x2="245" y2="52" stroke="#16a34a" stroke-width="2"/>
+            <polygon points="245,47 255,52 245,57" fill="#16a34a"/>
+
+            <rect x="258" y="25" width="185" height="54" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+            <text x="350" y="48" font-size="11" font-weight="bold" text-anchor="middle" fill="#166534">OT Reception</text>
+            <text x="350" y="64" font-size="10" text-anchor="middle" fill="#475569">Direct Entry • Zero Ward Detour</text>
+          </svg>
+          <p style="font-size: 0.92rem;">
+            <strong>Data Analytics Insight:</strong> Studying <strong>Day Surgery Centre utilisation</strong> showed it was severely under-utilised early morning—allowing all patients to register there directly instead of travelling around.
+          </p>
+        </div>
+      </div>
+
+      <div class="card-navy" style="margin-top: 18px; padding: 16px 22px;">
+        <strong>Result:</strong> Eliminated overnight admissions, redundant ward nursing &amp; housekeeping work, and unnecessary patient transfers—<strong>with S$0 spent on new software</strong>.
+      </div>
+
+      <div class="slide-footer">
+        <span>Data analytics + process mapping reveals hidden capacity you already own.</span>
+        <span>Slide 6 of 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: CASE STUDY 2 — GEMBA WALK FIRST, AUTOMATE SECOND -->
+    <section class="slide" id="slide-7" data-title="7. Case Study 2: Gemba Walk + Automation">
+      <span class="kicker">Case Study 2 • Walk the Process Before Automating</span>
+      <h2>Month-End Reconciliation: 4 Staff → 2 Staff</h2>
+      <p class="subtitle">Why you must walk the whole process manually (Gemba) before writing a single line of code.</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. The Bottleneck</h3>
+          <ul class="clean-list">
+            <li>Month-end reconciliation required <strong>4 finance staff</strong> working overtime.</li>
+            <li>Hundreds of supplier PDF invoices, POs, and goods receipts matched line-by-line by hand.</li>
+            <li>High fatigue and delayed closing every month.</li>
+          </ul>
+        </div>
+        <div class="card-amber">
+          <h3>2. Manual Gemba Walk First</h3>
+          <ul class="clean-list">
+            <li>Sat with the clerks and <strong>walked the entire process manually</strong> from PDF arrival to accounting upload.</li>
+            <li>Uncovered duplicate checking steps, inconsistent vendor layouts, and unclear exception rules.</li>
+            <li>Streamlined the steps <em>before</em> automating.</li>
+          </ul>
+        </div>
+        <div class="card-good">
+          <h3>3. Targeted Automation</h3>
+          <ul class="clean-list">
+            <li>Built a focused PDF-to-CSV invoice extractor and automated matching workflow.</li>
+            <li><strong>Saved 4 man-days/month</strong> in reconciliation effort.</li>
+            <li>Team now operates smoothly with <strong>2 staff instead of 4</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>If you don't walk the process manually first, you will automate every hidden workaround.</span>
+        <span>Slide 7 of 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: BRIEFING FOR HANDS-ON LAB -->
+    <section class="slide" id="slide-8" data-title="8. AI Diagnostic Briefing">
+      <span class="kicker">Hands-On Lab Setup • Step 1 of 3</span>
+      <h2>How to Use Gen AI as a Diagnostic Thinking Partner</h2>
+      <p class="subtitle">Next: You will run a structured prompt in free ChatGPT, Claude, or Gemini chat (Slide 9), then we will debrief 1–2 cases live (Slide 10).</p>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. One Question at a Time</h3>
+          <p style="font-size: 0.95rem; margin-top: 8px;">
+            Most people treat AI like a vending machine (<em>"Give me an AI tool for invoicing"</em>) and get generic hype. Our prompt forces AI to interview you <strong>one question at a time</strong> about what actually happens on your floor.
+          </p>
+        </div>
+        <div class="card">
+          <h3>2. Upstream &amp; Downstream Scan</h3>
+          <p style="font-size: 0.95rem; margin-top: 8px;">
+            AI will probe <strong>upstream triggers</strong> (what starts the mess), <strong>downstream rework</strong> (who cleans up mistakes), and quantify your <strong>monthly lost staff-hours</strong>—before suggesting any tool.
+          </p>
+        </div>
+        <div class="card-navy">
+          <h3>3. Human Accountability</h3>
+          <p style="font-size: 0.95rem; margin-top: 8px; color: #f1f5f9;">
+            AI doesn't know your staff, suppliers, or customers. Treat its output as a <strong>draft hypothesis</strong>—you own the judgment to verify what is true at your <em>Gemba</em>.
+          </p>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Move to Slide 9 to copy the prompt and diagnose one workflow in your company.</span>
+        <span>Slide 8 of 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: HANDS-ON LAB — 1-CLICK COPY PROMPT -->
+    <section class="slide" id="slide-9" data-title="9. Hands-On Lab: Copy Prompt">
+      <span class="kicker">Hands-On Lab • 25 Mins</span>
+      <h2>Diagnose Your Workflow Bottleneck Now</h2>
+      <p class="subtitle" style="margin-bottom: 10px;">
+        1. Click <strong>Copy Prompt</strong> below &nbsp;→&nbsp; 2. Paste into free <strong>ChatGPT, Claude, or Gemini chat</strong> &nbsp;→&nbsp; 3. Answer one question at a time.
+      </p>
+
+      <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 6px;">
+        <button type="button" class="btn-primary" onclick="copyDiagnosticPrompt()">📋 Copy Prompt to Clipboard</button>
+        <span id="copy-feedback" style="font-weight: 700; color: var(--teal-dark); font-size: 0.95rem;"></span>
+      </div>
+
+      <div class="prompt-box" id="diagnostic-prompt-text">Act as an experienced Lean Six Sigma Operations Improvement Advisor for a Singapore SME. I want to uncover hidden time waste, rework, and bottlenecks in one manual workflow in my company—before I spend any money on software or AI.
+
+Interview me ONE question at a time (wait for my answer before asking the next question):
+1. Ask what role I play, what industry my company is in, and which repetitive or frustrating workflow takes up too much of my team's time.
+2. Ask me to walk through the exact steps from start to finish (who triggers it, what tools/spreadsheets/emails are used, and where handoffs happen).
+3. Ask where errors, delays, chasing, or rework happen most often, and how many staff-hours per week are spent on this workflow.
+
+Once I answer all 3 questions, do NOT jump straight to recommending AI tools. Instead, give me a concise "Workflow Waste Diagnostic Brief" with:
+- 3 Possible Root Causes (looking both upstream at what triggers the mess and downstream at the rework it creates).
+- Unintended Consequences if we simply automated the current broken steps without fixing the workflow first.
+- Estimated Monthly Lost Capacity (in staff-hours/month and annual payroll cost assuming S$30/hour).
+- Fix-First vs. Automate-Second (what steps can be eliminated or simplified immediately at zero cost vs. what needs simple rule-based automation or AI).</div>
+
+      <div class="slide-footer">
+        <span>Keep your Diagnostic Brief open on your screen for Slide 10 and networking!</span>
+        <span>Slide 9 of 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: LIVE ROOT-CAUSE DEBRIEF -->
+    <section class="slide" id="slide-10" data-title="10. Live Root-Cause Debrief">
+      <span class="kicker">Live Coaching • 15 Mins</span>
+      <h2>Going Deeper: Finding the True Root Cause</h2>
+      <p class="subtitle">Let's review 1 or 2 volunteers' Diagnostic Briefs live to see what happens when we probe deeper.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>How We Probe Deeper Together</h3>
+          <ul class="clean-list">
+            <li><strong>Verify the Symptom vs. Root Cause:</strong> Why does that missing info or delay keep happening? (5-Whys mindset).</li>
+            <li><strong>Check Upstream Ownership:</strong> Who creates the input, and why isn't it caught at the source?</li>
+            <li><strong>Trace Downstream Ripple Effects:</strong> When an exception happens, how many people touch it before it is resolved?</li>
+            <li><strong>Quantify True Capacity Lost:</strong> Include hidden chasing, rework, and manager fire-fighting—not just typing time.</li>
+          </ul>
+        </div>
+        <div class="card-navy">
+          <h3>Why Human Gemba Diagnosis Matters</h3>
+          <p style="font-size: 1.02rem; line-height: 1.6; margin-top: 10px; color: #f1f5f9;">
+            Gen AI gives you a great 10-minute starting map—but real operational breakthroughs come from walking the floor, watching actual handoffs, and challenging unspoken assumptions.
+          </p>
+          <div style="margin-top: 18px; padding: 14px; background: rgba(255,255,255,0.1); border-radius: 8px; font-size: 0.94rem; color: #5eead4;">
+            <strong>Volunteer Spotlight:</strong> Share your workflow, your AI's estimated monthly lost hours, and its top root cause!
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Diagnosis before prescription prevents expensive software mistakes.</span>
+        <span>Slide 10 of 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: YOUR 3-STAGE ROADMAP -->
+    <section class="slide" id="slide-11" data-title="11. 3-Stage Roadmap">
+      <span class="kicker">The Practical Path Forward</span>
+      <h2>Your 3-Stage Improvement Roadmap</h2>
+      <p class="subtitle">How to move safely from messy manual work to lasting operational gains.</p>
+
+      <div class="grid-3">
+        <div class="card" style="border-top: 5px solid var(--navy);">
+          <div style="font-weight: 800; color: var(--teal-dark); font-size: 0.85rem;">STAGE 1</div>
+          <h3>Diagnose</h3>
+          <ul class="clean-list">
+            <li>Walk the <em>Gemba</em> and map the end-to-end workflow.</li>
+            <li>Quantify lost staff-hours, bottlenecks, and rework.</li>
+            <li>Pinpoint upstream &amp; downstream root causes before touching software.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-top: 5px solid var(--teal);">
+          <div style="font-weight: 800; color: var(--teal-dark); font-size: 0.85rem;">STAGE 2</div>
+          <h3>Pilot &amp; Stabilise</h3>
+          <ul class="clean-list">
+            <li>Eliminate redundant steps first (zero-cost wins).</li>
+            <li>Run small, low-risk PDSA pilots with right-sized tools.</li>
+            <li>Measure real hours saved and stabilise new habits with human review gates.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-top: 5px solid var(--amber);">
+          <div style="font-weight: 800; color: var(--amber); font-size: 0.85rem;">STAGE 3</div>
+          <h3>Scale &amp; Sustain</h3>
+          <ul class="clean-list">
+            <li>Standardise validated workflows into clear daily SOPs.</li>
+            <li>Embed clear ownership and simple KPIs across teams.</li>
+            <li>Sustain gains without adding software bloat or complexity.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Diagnose → Pilot &amp; Stabilise → Scale &amp; Sustain</span>
+        <span>Slide 11 of 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: DETERMINISTIC VS PROBABILISTIC -->
+    <section class="slide" id="slide-12" data-title="12. Non-AI Rules vs. AI">
+      <span class="kicker">Stage 2 Decision Guide</span>
+      <h2>Non-AI Rules vs. AI: Choose What Works Best</h2>
+      <p class="subtitle">“Do you care if it uses AI—or do you want it cheaper, faster, and 100% accurate?”</p>
+
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th style="width: 24%;">Dimension</th>
+            <th style="width: 38%;">Deterministic (Non-AI Rules)</th>
+            <th style="width: 38%;">Probabilistic (Gen AI / LLMs)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>How It Works</strong></td>
+            <td>Clear, black-and-white rules (<code>If A = B, approve; else flag</code>).</td>
+            <td>Pattern-based reasoning on messy, unstructured text or documents.</td>
+          </tr>
+          <tr>
+            <td><strong>Best SME Use Cases</strong></td>
+            <td>3-way PO / Goods Receipt / Invoice matching, stock reorder alerts, validation checks.</td>
+            <td>Extracting fields from 50 different supplier PDF layouts, classifying customer feedback.</td>
+          </tr>
+          <tr>
+            <td><strong>Accuracy &amp; Cost</strong></td>
+            <td><strong>100% repeatable</strong> every single run; near-zero running cost (Excel, Python, Power Automate).</td>
+            <td>Can make occasional errors; requires token/API cost + <strong>mandatory human review</strong>.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="card-amber" style="margin-top: 18px;">
+        <strong>Watch Out:</strong> Many SMEs pay for expensive "AI" subscriptions to solve a deterministic rule problem that a simple script or form validation fixes cleanly.
+      </div>
+
+      <div class="slide-footer">
+        <span>Right-sized automation: cheapest, fastest, safest tool that solves the verified problem.</span>
+        <span>Slide 12 of 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: EXPECTATION REVIEW WALL -->
+    <section class="slide" id="slide-13" data-title="13. Expectation Review">
+      <span class="kicker">Closing the Loop</span>
+      <h2>Did We Address Your Expectations Tonight?</h2>
+      <p class="subtitle" style="margin-bottom: 14px;">Reviewing the bottlenecks and goals you shared at the start of the session.</p>
+
+      <div class="card" style="background: #f1f5f9;">
+        <div class="wall-header">
+          <h3 style="margin: 0;">Your Submitted Expectations (<span id="exp-count-review">0</span>)</h3>
+          <button type="button" class="btn-secondary" onclick="loadExpectations()">↻ Refresh Wall</button>
+        </div>
+        <div class="wall-grid" id="wall-slide-13">
+          <p style="color: var(--muted); font-size: 0.92rem;">Loading entries...</p>
+        </div>
+      </div>
+
+      <div class="slide-footer">
+        <span>Questions? Raise your hand or bring your Diagnostic Brief to the networking session!</span>
+        <span>Slide 13 of 14</span>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: OPTIONAL NEXT STEP & FEEDBACK FORM -->
+    <section class="slide" id="slide-14" data-title="14. Next Steps & Feedback">
+      <span class="kicker">Workshop Wrap-Up &amp; Optional Next Step</span>
+      <h2>Your Feedback &amp; Stage 1 Diagnostic Option</h2>
+
+      <div class="grid-2" style="grid-template-columns: 1fr 1.35fr; align-items: start;">
+        <div>
+          <div class="card-navy">
+            <h3>Optional Stage 1: 2-Week Workflow &amp; AI Readiness Diagnostic</h3>
+            <div style="font-size: 1.5rem; font-weight: 800; color: #5eead4; margin: 8px 0;">
+              S$500 <span style="font-size: 0.9rem; font-weight: 500; color: #e2e8f0;">(100% credited toward Stage 2 implementation)</span>
+            </div>
+            <ul class="clean-list" style="color: #f1f5f9; font-size: 0.94rem;">
+              <li><strong>Your Commitment:</strong> Just <strong>90 minutes</strong> with you and your frontline/admin staff on-site (<em>Gemba</em>) or via Zoom.</li>
+              <li><strong>Delivered Within 14 Days:</strong> End-to-end bottleneck map, exact monthly lost staff-hours quantified, and a Fix-First vs. Automate-Second roadmap.</li>
+              <li><strong>Accountability Guarantee:</strong> If I cannot pinpoint at least <strong>20 recoverable staff-hours/month</strong> within 2 weeks, I refund your S$500 in full.</li>
+            </ul>
+          </div>
+
+          <div class="card" style="margin-top: 14px; display: flex; align-items: center; gap: 14px; padding: 14px;">
+            <img id="slide14-qr" alt="Scan to open Slide 14 on mobile" width="88" height="88" style="border-radius: 6px; border: 1px solid var(--border); flex-shrink: 0;" />
+            <div style="font-size: 0.84rem; color: var(--muted);">
+              <strong style="color: var(--navy); display: block; margin-bottom: 2px;">On your mobile phone?</strong>
+              Scan this QR code to open this feedback &amp; diagnostic form directly on your phone.<br/>
+              <span style="display: inline-block; margin-top: 4px; color: var(--text);">John Wong • +65 9125-9246 • john_wong@improve-innovate-partner.com</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="card" id="lead-form" onsubmit="submitLeadForm(event)">
+          <h3>1. Workshop Feedback</h3>
+          <div class="grid-2" style="margin-top: 0; gap: 10px;">
+            <div class="form-group">
+              <label for="lead-name">Your Name *</label>
+              <input type="text" id="lead-name" required placeholder="Full Name" />
+            </div>
+            <div class="form-group">
+              <label for="lead-company">Company *</label>
+              <input type="text" id="lead-company" required placeholder="Company Name" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-top: 0; gap: 10px;">
+            <div class="form-group">
+              <label for="lead-expectation">Did the workshop meet your expectations? *</label>
+              <select id="lead-expectation" required>
+                <option value="">-- Select --</option>
+                <option value="Did not meet expectation">Did not meet expectation</option>
+                <option value="Meet expectation">Meet expectation</option>
+                <option value="Exceeded expectation">Exceeded expectation</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="lead-recommend">Would you recommend this workshop? *</label>
+              <select id="lead-recommend" required>
+                <option value="">-- Select --</option>
+                <option value="Do not recommend">Do not recommend</option>
+                <option value="Recommend">Recommend</option>
+                <option value="Highly recommend">Highly recommend</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="lead-feedback">Other Feedback (What was most useful or can be improved?)</label>
+            <textarea id="lead-feedback" rows="2" placeholder="Your comments..."></textarea>
+          </div>
+
+          <hr style="border: 0; border-top: 1px solid var(--border); margin: 12px 0;" />
+          <h3>2. Optional: Book Stage 1 Diagnostic / 20-Min Chat</h3>
+
+          <div class="grid-2" style="margin-top: 0; gap: 10px;">
+            <div class="form-group">
+              <label for="lead-email">Work Email</label>
+              <input type="email" id="lead-email" placeholder="you@company.com.sg" />
+            </div>
+            <div class="form-group">
+              <label for="lead-mobile">Mobile / WhatsApp</label>
+              <input type="tel" id="lead-mobile" placeholder="e.g. 9123 4567" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="lead-time-select">Preferred Date / Time Window for Diagnosis</label>
+            <select id="lead-time-select">
+              <option value="Feedback only (Not booking right now)">Feedback only (Not booking right now)</option>
+              <option value="Week of 18-22 Jan 2027 (Morning 9am-12pm)">Week of 18–22 Jan 2027 (Morning 9 am – 12 pm)</option>
+              <option value="Week of 18-22 Jan 2027 (Afternoon 2pm-5pm)">Week of 18–22 Jan 2027 (Afternoon 2 pm – 5 pm)</option>
+              <option value="Week of 25-29 Jan 2027 (Morning 9am-12pm)">Week of 25–29 Jan 2027 (Morning 9 am – 12 pm)</option>
+              <option value="Week of 25-29 Jan 2027 (Afternoon 2pm-5pm)">Week of 25–29 Jan 2027 (Afternoon 2 pm – 5 pm)</option>
+              <option value="Feb 2027 (Please contact me to schedule)">Feb 2027 (Please contact me to schedule)</option>
+            </select>
+            <input type="text" id="lead-time-custom" style="margin-top: 6px;" placeholder="Optional: Specific date/time preference (e.g. 20 Jan 10:30 am)" />
+          </div>
+
+          <button type="submit" class="btn-primary" id="lead-submit-btn" style="width: 100%;">Submit Feedback &amp; Preferences</button>
+          <div class="status-msg" id="lead-status"></div>
+        </form>
+      </div>
+
+      <div class="slide-footer">
+        <span>Thank you! Join me at the networking area with your AI Diagnostic Brief.</span>
+        <span>Slide 14 of 14</span>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION — PASTE YOUR GOOGLE APPS SCRIPT /exec URL & SHORT URL BELOW
+    // =========================================================================
+    const SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+    const SHORT_DISPLAY_URL = "https://johnwck.github.io/workshop_slides/asme_sme_unite_13_jan_2027/";
+    // =========================================================================
+
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const totalSlides = slides.length;
+    let currentSlide = 1;
+    let localExpectations = [];
+    let pollTimer = null;
+
+    // Initialize navigation dropdown, URLs, and QR code
+    function initDeck() {
+      document.getElementById("display-short-url").textContent = SHORT_DISPLAY_URL;
+
+      const jumpSelect = document.getElementById("slide-jump");
+      slides.forEach((slide, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx + 1;
+        opt.textContent = slide.dataset.title || `Slide ${idx + 1}`;
+        jumpSelect.appendChild(opt);
+      });
+
+      // Set QR code on Slide 14 pointing to current page #slide-14
+      const baseUrl = window.location.href.split("#")[0];
+      const slide14Url = encodeURIComponent(baseUrl + "#slide-14");
+      const qrImg = document.getElementById("slide14-qr");
+      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${slide14Url}`;
+      qrImg.onerror = function() { this.style.display = "none"; };
+
+      // Check URL hash on load (e.g. #slide-14)
+      const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+      if (hashMatch) {
+        const target = parseInt(hashMatch[1], 10);
+        if (target >= 1 && target <= totalSlides) {
+          currentSlide = target;
+        }
+      }
+
+      renderSlide();
+      loadExpectations();
+    }
+
+    function renderSlide() {
+      slides.forEach((s, idx) => {
+        s.classList.toggle("active", idx + 1 === currentSlide);
+      });
+
+      document.getElementById("slide-counter").textContent = `${currentSlide} / ${totalSlides}`;
+      document.getElementById("slide-jump").value = String(currentSlide);
+      document.getElementById("prev-btn").disabled = currentSlide === 1;
+      document.getElementById("next-btn").disabled = currentSlide === totalSlides;
+      document.getElementById("progress-fill").style.width = `${(currentSlide / totalSlides) * 100}%`;
+
+      history.replaceState(null, "", `#slide-${currentSlide}`);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      // Auto-refresh live wall while viewing Slide 3 or Slide 13
+      if (pollTimer) clearInterval(pollTimer);
+      if (currentSlide === 3 || currentSlide === 13) {
+        loadExpectations();
+        pollTimer = setInterval(loadExpectations, 8000);
+      }
+    }
+
+    function changeSlide(delta) {
+      const next = currentSlide + delta;
+      if (next >= 1 && next <= totalSlides) {
+        currentSlide = next;
+        renderSlide();
+      }
+    }
+
+    function goToSlide(num) {
+      if (num >= 1 && num <= totalSlides) {
+        currentSlide = num;
+        renderSlide();
+      }
+    }
+
+    // Keyboard navigation (ignore when typing inside inputs/textareas)
+    document.addEventListener("keydown", (e) => {
+      const tag = document.activeElement.tagName.toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select") return;
+      if (e.key === "ArrowRight" || e.key === "PageDown") changeSlide(1);
+      if (e.key === "ArrowLeft" || e.key === "PageUp") changeSlide(-1);
+    });
+
+    // Escape HTML to prevent XSS on live wall
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderExpectationCards(items) {
+      const count = items.length;
+      document.getElementById("exp-count").textContent = count;
+      document.getElementById("exp-count-review").textContent = count;
+
+      const html = count === 0
+        ? '<p style="color: var(--muted); font-size: 0.92rem;">No entries posted yet. Be the first on the left!</p>'
+        : items.slice().reverse().map((item) => `
+            <div class="exp-card">
+              <div class="exp-meta">${escapeHtml(item.name)} <span>• ${escapeHtml(item.role)} @ ${escapeHtml(item.company)}</span></div>
+              <div class="exp-field"><span class="exp-tag">Bottleneck:</span> ${escapeHtml(item.manual_work_admin_bottleneck)}</div>
+              <div class="exp-field"><span class="exp-tag">Expectation:</span> ${escapeHtml(item.my_expectation)}</div>
+            </div>
+          `).join("");
+
+      document.getElementById("wall-slide-3").innerHTML = html;
+      document.getElementById("wall-slide-13").innerHTML = html;
+    }
+
+    async function loadExpectations() {
+      if (!SCRIPT_URL || SCRIPT_URL.startsWith("PASTE_")) {
+        renderExpectationCards(localExpectations);
+        return;
+      }
+      try {
+        const res = await fetch(SCRIPT_URL);
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          localExpectations = data;
+          renderExpectationCards(data);
+        }
+      } catch (err) {
+        renderExpectationCards(localExpectations);
+      }
+    }
+
+    async function submitExpectation(event) {
+      event.preventDefault();
+      const btn = document.getElementById("exp-submit-btn");
+      const status = document.getElementById("exp-status");
+
+      const payload = {
+        type: "expectation",
+        name: document.getElementById("exp-name").value.trim(),
+        company: document.getElementById("exp-company").value.trim(),
+        role: document.getElementById("exp-role").value.trim(),
+        manual_work_admin_bottleneck: document.getElementById("exp-bottleneck").value.trim(),
+        my_expectation: document.getElementById("exp-goal").value.trim()
+      };
+
+      // Pre-fill Slide 14 Name & Company to save attendee time later
+      if (!document.getElementById("lead-name").value) {
+        document.getElementById("lead-name").value = payload.name;
+      }
+      if (!document.getElementById("lead-company").value) {
+        document.getElementById("lead-company").value = payload.company;
+      }
+
+      btn.disabled = true;
+      status.textContent = "Posting to live wall...";
+
+      localExpectations.push(payload);
+      renderExpectationCards(localExpectations);
+
+      if (!SCRIPT_URL || SCRIPT_URL.startsWith("PASTE_")) {
+        status.textContent = "Posted locally (connect SCRIPT_URL to sync across all laptops).";
+        btn.disabled = false;
+        event.target.reset();
+        return;
+      }
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        status.textContent = "Thank you! Your bottleneck and expectation are live on the wall.";
+        event.target.reset();
+        setTimeout(loadExpectations, 1200);
+      } catch (err) {
+        status.textContent = "Saved locally; please check internet connection for sheet sync.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function submitLeadForm(event) {
+      event.preventDefault();
+      const btn = document.getElementById("lead-submit-btn");
+      const status = document.getElementById("lead-status");
+
+      const selectedWindow = document.getElementById("lead-time-select").value;
+      const customNote = document.getElementById("lead-time-custom").value.trim();
+      const combinedDateTime = customNote ? `${selectedWindow} — ${customNote}` : selectedWindow;
+
+      const payload = {
+        type: "lead",
+        name: document.getElementById("lead-name").value.trim(),
+        company: document.getElementById("lead-company").value.trim(),
+        email: document.getElementById("lead-email").value.trim(),
+        mobile: document.getElementById("lead-mobile").value.trim(),
+        available_date_time_to_diagnose: combinedDateTime,
+        workshop_meet_expectation: document.getElementById("lead-expectation").value,
+        recommend_workshop: document.getElementById("lead-recommend").value,
+        other_feedback: document.getElementById("lead-feedback").value.trim()
+      };
+
+      btn.disabled = true;
+      status.textContent = "Submitting...";
+
+      if (!SCRIPT_URL || SCRIPT_URL.startsWith("PASTE_")) {
+        status.textContent = "Form captured locally (paste your Apps Script /exec URL into SCRIPT_URL to save to Google Sheets).";
+        btn.disabled = false;
+        return;
+      }
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        status.textContent = "Thank you! Your feedback and diagnostic preferences have been saved.";
+        event.target.reset();
+      } catch (err) {
+        status.textContent = "Submission error — please check your Wi-Fi connection and try again.";
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function copyDiagnosticPrompt() {
+      const text = document.getElementById("diagnostic-prompt-text").innerText;
+      const feedback = document.getElementById("copy-feedback");
+      navigator.clipboard.writeText(text).then(() => {
+        feedback.textContent = "✓ Copied! Paste into ChatGPT, Claude, or Gemini now.";
+        setTimeout(() => { feedback.textContent = ""; }, 4000);
+      }).catch(() => {
+        feedback.textContent = "Please select and copy the prompt text manually.";
+      });
+    }
+
+    initDeck();
+  </script>
+</body>
+</html>
