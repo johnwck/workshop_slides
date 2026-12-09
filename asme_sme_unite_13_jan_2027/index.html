@@ -58,19 +58,20 @@
     .brand-badge {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       font-weight: 700;
       font-size: 0.95rem;
       letter-spacing: 0.2px;
     }
 
-    .brand-pill {
-      background: var(--teal);
-      color: #fff;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-size: 0.8rem;
-      font-weight: 800;
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      background: #ffffff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      display: block;
+      object-fit: contain;
     }
 
     .nav-controls {
@@ -532,8 +533,7 @@
   <!-- Top Navigation -->
   <header class="topbar">
     <div class="brand-badge">
-      <span class="brand-pill">IIP</span>
-      <span>Improvement &amp; Innovation Partner</span>
+      <img src="IIP Logo - 2x.png" alt="Improvement &amp; Innovation Partner Logo" class="brand-logo" />
     </div>
     <div class="nav-controls">
       <select id="slide-jump" class="jump-select" aria-label="Jump to slide" onchange="goToSlide(Number(this.value))"></select>
@@ -552,7 +552,7 @@
       <h1>Fix the Process First</h1>
       <div class="subtitle">Reclaiming 20+ Lost Staff-Hours a Month</div>
       <p style="font-size: 1.1rem; color: #e2e8f0; max-width: 760px; margin-top: 14px;">
-        Use Gen AI to diagnose a real workflow bottleneck and eliminate wasted staff-hours before investing in software.
+        Use Gen AI to diagnose a process to give teams back the time lost to manual work, admin, and bottlenecks before investing in complex and expensive softwares.
       </p>
 
       <div class="url-box">
@@ -574,42 +574,37 @@
 
       <div class="grid-2">
         <div class="card">
-          <h3>30 Years on the Ground</h3>
+          <h3>30 Years of Experience:</h3>
           <ul class="clean-list">
-            <li><strong>30 years across manufacturing, healthcare, and operations</strong> in process improvement, data analytics, and automation.</li>
-            <li>Hands-on practitioner in production, supply chain, operations management, quality assurance, and healthcare service delivery.</li>
-            <li><strong>Lean Six Sigma Green Belt</strong> &amp; Data Analytics / Automation practitioner (Python, R, SQL, Power BI, AI workflows).</li>
-            <li><strong>ACLP-Certified Adult Educator</strong> (Advanced Certificate in Learning and Performance).</li>
+            <li>Across healthcare, manufacturing, and health technology</li>
+            <li>In process improvement, data analytics, and automation</li>
+            <li>Covering Procurement, Inventory Management, Production, Engineering, Quality Assurance, Finance, and General Administration</li>
+            <li>ASQ Six Sigma Green Belt certified</li>
+            <li>ACLP (Singapore) certified and HRD Corp Accredited Trainer (Malaysia)</li>
           </ul>
         </div>
         <div class="card-navy">
           <h3>My Core Philosophy</h3>
-          <p style="font-size: 1.12rem; line-height: 1.6; margin-top: 10px; color: #f1f5f9;">
-            “AI only matters when it removes real work. Automating a broken process only speeds up waste.”
-          </p>
-          <hr style="border: 0; border-top: 1px solid rgba(255,255,255,0.2); margin: 18px 0;" />
-          <p style="font-size: 0.95rem; color: #cbd5e1;">
-            My job is not to sell you shiny software—it is to walk the ground (<em>Gemba</em>) with your team, cut bottlenecks and rework first, and apply automation only where it pays for itself.
-          </p>
+          <ul class="clean-list" style="color: #f1f5f9;">
+            <li>Automating a broken process will only speed up its wastes.</li>
+            <li>I will empower your management teams and frontline staff to fix the process first and then automate only when it creates additional measurable value.</li>
+            <li>Hence I will not sell you complex and expensive softwares.</li>
+          </ul>
         </div>
       </div>
       <div class="slide-footer">
-        <span>Improvement &amp; Innovation Partner Pte. Ltd.</span>
-        <span>Slide 2 of 14</span>
+        <span>Improvement &amp; Innovation Partner Pte. Ltd. (UEN: 202451675C)</span>
+        <span>Page 2 of 14</span>
       </div>
     </section>
 
     <!-- SLIDE 3: LIVE EXPECTATION & BOTTLENECK CAPTURE -->
     <section class="slide" id="slide-3" data-title="3. Your Bottlenecks & Expectations">
       <span class="kicker">Interactive Check-In • 10 Mins</span>
-      <h2>Tell Me What Is Slowing Your Team Down</h2>
-      <p class="subtitle" style="margin-bottom: 14px;">
-        Name the manual work, admin, or bottleneck taking up too much time—and what you hope to walk away with tonight.
-      </p>
+      <h2>Tell me the manual work, admin, and bottlenecks that are taking time away from your teams and what do you hope to walk away with today.</h2>
 
       <div class="grid-2" style="grid-template-columns: 1fr 1.35fr;">
         <form class="card" id="expectation-form" onsubmit="submitExpectation(event)">
-          <h3>Share Your Bottleneck</h3>
           <div class="form-group">
             <label for="exp-name">Your Name *</label>
             <input type="text" id="exp-name" required placeholder="e.g. Sarah Tan" />
@@ -625,11 +620,11 @@
             </div>
           </div>
           <div class="form-group">
-            <label for="exp-bottleneck">Manual Work, Admin &amp; Bottlenecks Taking Up Time *</label>
+            <label for="exp-bottleneck">Manual work, admin, and bottlenecks that are taking time away from your teams *</label>
             <textarea id="exp-bottleneck" rows="2" required placeholder="e.g. Chasing delivery orders across WhatsApp/Excel and manually matching invoices (8 hrs/week)"></textarea>
           </div>
           <div class="form-group">
-            <label for="exp-goal">What Do You Hope to Walk Away With Tonight? *</label>
+            <label for="exp-goal">What do you hope to walk away with today? *</label>
             <textarea id="exp-goal" rows="2" required placeholder="e.g. A practical way to reduce admin errors without buying expensive ERP modules"></textarea>
           </div>
           <button type="submit" class="btn-primary" id="exp-submit-btn">Post to Live Wall</button>
@@ -647,58 +642,58 @@
         </div>
       </div>
       <div class="slide-footer">
-        <span>We will revisit your expectations at the end of the workshop (Slide 13).</span>
-        <span>Slide 3 of 14</span>
+        <span>Improvement &amp; Innovation Partner Pte. Ltd. (UEN: 202451675C)</span>
+        <span>Page 3 of 14</span>
       </div>
     </section>
 
     <!-- SLIDE 4: AUTOMATING A BROKEN PROCESS SPEEDS UP WASTE -->
     <section class="slide" id="slide-4" data-title="4. Automating Waste">
       <span class="kicker">Principle 1 • Fix the Process First</span>
-      <h2>Automating a Broken Process Only Speeds Up Waste</h2>
-      <p class="subtitle">Real-world SME example: Why buying software first backfires.</p>
+      <h2>Automating a Broken Process Will Only Speed Up Its Wastes</h2>
+      <p class="subtitle">PO → Order Shipment → Invoice → Bank Deposit Match</p>
 
       <div class="grid-3">
         <div class="card">
-          <h3>1. The Broken Process</h3>
-          <p style="font-size: 0.95rem; margin-top: 8px;">
-            Sales reps send customer orders via WhatsApp, email, and calls—often missing delivery dates or using old part codes.
-          </p>
-          <p style="font-size: 0.95rem; margin-top: 10px;">
-            Admin clerks manually chase reps, re-type orders into Excel, and email the warehouse—where wrong items still get picked.
-          </p>
+          <h3>1. Broken Process</h3>
+          <ul class="clean-list">
+            <li>PO arrive with incorrect part number or part price</li>
+            <li>Invoice sent has incorrect part price or no PO number or unclear payment instruction</li>
+            <li>Bank deposit lack references like PO number or invoice number</li>
+            <li>Staff has to manually investigate to match</li>
+          </ul>
         </div>
         <div class="card-warn">
           <h3>2. "Let's Buy AI to Fix It!"</h3>
-          <p style="font-size: 0.95rem; margin-top: 8px;">
-            The company buys an OCR/AI tool to auto-scrape WhatsApp &amp; email orders straight into Excel.
-          </p>
-          <p style="font-size: 0.95rem; margin-top: 10px;">
-            <strong>What happens?</strong> Incomplete and wrong orders now hit the warehouse <strong>10× faster</strong>—multiplying wrong deliveries, urgent courier re-runs, and credit notes.
-          </p>
+          <ul class="clean-list">
+            <li>AI Agent #1 read PO and infer correct part number or part price but it can make mistake</li>
+            <li>AI Agent #2 infer correct part price and find PO number to send invoice but it can make mistake</li>
+            <li>AI Agent #3 match bank deposit with amount in invoice but it can make mistake</li>
+            <li>Staff still need to check as AI Agents can make mistake. Now, staff is the bottleneck.</li>
+          </ul>
         </div>
         <div class="card-good">
-          <h3>3. Fix Process First (Free)</h3>
-          <p style="font-size: 0.95rem; margin-top: 8px;">
-            Standardise order intake at the source (one simple mandatory order form with validated part codes) <strong>before</strong> automating.
-          </p>
-          <p style="font-size: 0.95rem; margin-top: 10px;">
-            Rework drops immediately at zero software cost—and <em>now</em> automation becomes clean and reliable.
-          </p>
+          <h3>3. Fix Process First</h3>
+          <ul class="clean-list">
+            <li>Standardise PO submission process by customer with a form with necessary details</li>
+            <li>Standardise internal invoice creation process by getting latest part price and matching PO number. Include clear payment instruction in created PDF invoice.</li>
+            <li>Standardise bank deposit notification by customer with a form with necessary details</li>
+            <li>Automate matching process with non-AI</li>
+          </ul>
         </div>
       </div>
 
       <div class="slide-footer">
-        <span>Key Question: Are we removing waste, or just accelerating rework?</span>
-        <span>Slide 4 of 14</span>
+        <span>Improvement &amp; Innovation Partner Pte. Ltd. (UEN: 202451675C)</span>
+        <span>Page 4 of 14</span>
       </div>
     </section>
 
     <!-- SLIDE 5: SYSTEMS THINKING — HAWKER TRAY SENSOR -->
     <section class="slide" id="slide-5" data-title="5. Systems Thinking">
       <span class="kicker">Principle 2 • Systems Thinking</span>
-      <h2>Unintended Consequences: The Tray Return Sensor</h2>
-      <p class="subtitle">Why fixing a visible symptom without studying the whole system creates new problems.</p>
+      <h2>End-to-End Solution and Its Consequences</h2>
+      <p class="subtitle">The Hawker Centre Tray Collection Rack Door</p>
 
       <div class="grid-2">
         <div class="card">
@@ -715,16 +710,16 @@
         <div class="card-warn">
           <h3>Unintended Consequences on the Ground</h3>
           <ul class="clean-list">
-            <li><strong>False Triggers:</strong> Every passer-by walking near the rack triggers the sensor—keeping the shutter flapping open anyway.</li>
-            <li><strong>Diner Friction:</strong> Elderly diners or people carrying heavy trays hesitate when the shutter closes too fast, leaving trays on tables or stacked outside (making it <em>easier</em> for birds to feed).</li>
+            <li><strong>False Triggers:</strong> Every passer-by walking near the rack but not returning any tray triggers the sensor to open the shutter.</li>
+            <li><strong>Diner Friction:</strong> Used plates, trays, and utensils could only be placed inside the tray return point through the front when the automated doors were open. This causes crowding at times when multiple diners approach the tray return point at the same time.</li>
             <li><strong>Breakdown &amp; Maintenance:</strong> Grease, heat, and constant cycling jam the motor/sensor, adding repair costs while birds simply wait on nearby tables.</li>
           </ul>
         </div>
       </div>
 
       <div class="slide-footer">
-        <span>Always scan upstream triggers and downstream human behaviour before deploying tech.</span>
-        <span>Slide 5 of 14</span>
+        <span>Improvement &amp; Innovation Partner Pte. Ltd. (UEN: 202451675C)</span>
+        <span>Page 5 of 14</span>
       </div>
     </section>
 
@@ -736,42 +731,20 @@
 
       <div class="grid-2">
         <div class="card-warn">
-          <h3>Before: Multi-Stop Relay (12 am – 4 am)</h3>
-          <svg viewBox="0 0 460 110" width="100%" style="margin: 8px 0;">
-            <rect x="4" y="25" width="96" height="54" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
-            <text x="52" y="48" font-size="11" font-weight="bold" text-anchor="middle" fill="#991b1b">Admissions</text>
-            <text x="52" y="64" font-size="10" text-anchor="middle" fill="#475569">12 am – 4 am</text>
-            <line x1="100" y1="52" x2="122" y2="52" stroke="#dc2626" stroke-width="2"/>
-            <polygon points="122,47 132,52 122,57" fill="#dc2626"/>
-
-            <rect x="134" y="25" width="150" height="54" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
-            <text x="209" y="48" font-size="11" font-weight="bold" text-anchor="middle" fill="#991b1b">Inpatient Ward Bed</text>
-            <text x="209" y="64" font-size="10" text-anchor="middle" fill="#475569">Gown, Vitals, Bed Clean</text>
-            <line x1="284" y1="52" x2="306" y2="52" stroke="#dc2626" stroke-width="2"/>
-            <polygon points="306,47 316,52 306,57" fill="#dc2626"/>
-
-            <rect x="318" y="25" width="136" height="54" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
-            <text x="386" y="48" font-size="11" font-weight="bold" text-anchor="middle" fill="#991b1b">OT Reception</text>
-            <text x="386" y="64" font-size="10" text-anchor="middle" fill="#475569">Wheeled down for Op</text>
-          </svg>
+          <h3>Before: Many touchpoints and waste (12 am – 4 am)</h3>
+          <a href="slide_6_before_improvement.png" target="_blank" rel="noopener noreferrer" title="Click to open diagram in a new tab" style="display: block; margin: 8px 0;">
+            <img src="slide_6_before_improvement.png" alt="Before: Many touchpoints and waste (12 am – 4 am)" style="width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #fca5a5; background: #ffffff;" />
+          </a>
           <p style="font-size: 0.92rem;">
             Patients travelled from location to location overnight, consuming ward beds, nursing prep, and housekeeping bed turnover—before even entering surgery.
           </p>
         </div>
 
         <div class="card-good">
-          <h3>After: Direct to Day Surgery at 6:00 am</h3>
-          <svg viewBox="0 0 460 110" width="100%" style="margin: 8px 0;">
-            <rect x="14" y="25" width="195" height="54" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
-            <text x="111" y="48" font-size="11" font-weight="bold" text-anchor="middle" fill="#166534">Day Surgery Centre (6 am)</text>
-            <text x="111" y="64" font-size="10" text-anchor="middle" fill="#475569">Single Registration &amp; Prep</text>
-            <line x1="209" y1="52" x2="245" y2="52" stroke="#16a34a" stroke-width="2"/>
-            <polygon points="245,47 255,52 245,57" fill="#16a34a"/>
-
-            <rect x="258" y="25" width="185" height="54" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
-            <text x="350" y="48" font-size="11" font-weight="bold" text-anchor="middle" fill="#166534">OT Reception</text>
-            <text x="350" y="64" font-size="10" text-anchor="middle" fill="#475569">Direct Entry • Zero Ward Detour</text>
-          </svg>
+          <h3>After: Fewer touchpoints and no waste (6:00 am)</h3>
+          <a href="slide_6_after_improvement.png" target="_blank" rel="noopener noreferrer" title="Click to open diagram in a new tab" style="display: block; margin: 8px 0;">
+            <img src="slide_6_after_improvement.png" alt="After: Fewer touchpoints and no waste (6:00 am)" style="width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid #86efac; background: #ffffff;" />
+          </a>
           <p style="font-size: 0.92rem;">
             <strong>Data Analytics Insight:</strong> Studying <strong>Day Surgery Centre utilisation</strong> showed it was severely under-utilised early morning—allowing all patients to register there directly instead of travelling around.
           </p>
@@ -779,12 +752,12 @@
       </div>
 
       <div class="card-navy" style="margin-top: 18px; padding: 16px 22px;">
-        <strong>Result:</strong> Eliminated overnight admissions, redundant ward nursing &amp; housekeeping work, and unnecessary patient transfers—<strong>with S$0 spent on new software</strong>.
+        <strong>Result:</strong> Eliminated overnight admissions, redundant ward nursing &amp; housekeeping work, and unnecessary patient transfers with S$0 spent on new complex and expensive softwares.
       </div>
 
       <div class="slide-footer">
-        <span>Data analytics + process mapping reveals hidden capacity you already own.</span>
-        <span>Slide 6 of 14</span>
+        <span>Improvement &amp; Innovation Partner Pte. Ltd. (UEN: 202451675C)</span>
+        <span>Page 6 of 14</span>
       </div>
     </section>
 
@@ -822,8 +795,8 @@
       </div>
 
       <div class="slide-footer">
-        <span>If you don't walk the process manually first, you will automate every hidden workaround.</span>
-        <span>Slide 7 of 14</span>
+        <span>Improvement &amp; Innovation Partner Pte. Ltd. (UEN: 202451675C)</span>
+        <span>Page 7 of 14</span>
       </div>
     </section>
 
@@ -855,8 +828,8 @@
       </div>
 
       <div class="slide-footer">
-        <span>Move to Slide 9 to copy the prompt and diagnose one workflow in your company.</span>
-        <span>Slide 8 of 14</span>
+        <span>Improvement &amp; Innovation Partner Pte. Ltd. (UEN: 202451675C)</span>
+        <span>Page 8 of 14</span>
       </div>
     </section>
 
@@ -887,8 +860,8 @@ Once I answer all 3 questions, do NOT jump straight to recommending AI tools. In
 - Fix-First vs. Automate-Second (what steps can be eliminated or simplified immediately at zero cost vs. what needs simple rule-based automation or AI).</div>
 
       <div class="slide-footer">
-        <span>Keep your Diagnostic Brief open on your screen for Slide 10 and networking!</span>
-        <span>Slide 9 of 14</span>
+        <span>Improvement &amp; Innovation Partner Pte. Ltd. (UEN: 202451675C)</span>
+        <span>Page 9 of 14</span>
       </div>
     </section>
 
@@ -920,8 +893,8 @@ Once I answer all 3 questions, do NOT jump straight to recommending AI tools. In
       </div>
 
       <div class="slide-footer">
-        <span>Diagnosis before prescription prevents expensive software mistakes.</span>
-        <span>Slide 10 of 14</span>
+        <span>Improvement &amp; Innovation Partner Pte. Ltd. (UEN: 202451675C)</span>
+        <span>Page 10 of 14</span>
       </div>
     </section>
 
@@ -964,8 +937,8 @@ Once I answer all 3 questions, do NOT jump straight to recommending AI tools. In
       </div>
 
       <div class="slide-footer">
-        <span>Diagnose → Pilot &amp; Stabilise → Scale &amp; Sustain</span>
-        <span>Slide 11 of 14</span>
+        <span>Improvement &amp; Innovation Partner Pte. Ltd. (UEN: 202451675C)</span>
+        <span>Page 11 of 14</span>
       </div>
     </section>
 
@@ -1007,8 +980,8 @@ Once I answer all 3 questions, do NOT jump straight to recommending AI tools. In
       </div>
 
       <div class="slide-footer">
-        <span>Right-sized automation: cheapest, fastest, safest tool that solves the verified problem.</span>
-        <span>Slide 12 of 14</span>
+        <span>Improvement &amp; Innovation Partner Pte. Ltd. (UEN: 202451675C)</span>
+        <span>Page 12 of 14</span>
       </div>
     </section>
 
@@ -1029,8 +1002,8 @@ Once I answer all 3 questions, do NOT jump straight to recommending AI tools. In
       </div>
 
       <div class="slide-footer">
-        <span>Questions? Raise your hand or bring your Diagnostic Brief to the networking session!</span>
-        <span>Slide 13 of 14</span>
+        <span>Improvement &amp; Innovation Partner Pte. Ltd. (UEN: 202451675C)</span>
+        <span>Page 13 of 14</span>
       </div>
     </section>
 
@@ -1135,8 +1108,8 @@ Once I answer all 3 questions, do NOT jump straight to recommending AI tools. In
       </div>
 
       <div class="slide-footer">
-        <span>Thank you! Join me at the networking area with your AI Diagnostic Brief.</span>
-        <span>Slide 14 of 14</span>
+        <span>Improvement &amp; Innovation Partner Pte. Ltd. (UEN: 202451675C)</span>
+        <span>Page 14 of 14</span>
       </div>
     </section>
 
@@ -1319,7 +1292,6 @@ Once I answer all 3 questions, do NOT jump straight to recommending AI tools. In
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
-        status.textContent = "Thank you! Your bottleneck and expectation are live on the wall.";
         event.target.reset();
         setTimeout(loadExpectations, 1200);
       } catch (err) {
